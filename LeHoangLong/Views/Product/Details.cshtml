@@ -1,0 +1,56 @@
+﻿@model LeHoangLong.Models.Product
+
+@{
+    ViewData["Title"] = "Phone Details";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Phone Details</h1>
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h4>@Html.DisplayFor(model => model.Name)</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl" alt="@Model.Name" class="img-fluid mb-3" style="max-height: 300px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <img src="/images/placeholder-Phone.jpg" alt="No Image" class="img-fluid mb-3" style="max-height: 300px; object-fit: cover;" />
+                    }
+                </div>
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-4">Name</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Name)</dd>
+                        <dt class="col-sm-4">Price</dt>
+                        <dd class="col-sm-8 text-danger fw-bold">$@Html.DisplayFor(model => model.Price)</dd>
+                        <dt class="col-sm-4">Description</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Description)</dd>
+                        <dt class="col-sm-4">Category</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Category.Name)</dd>
+                    </dl>
+                </div>
+            </div>
+            @if (Model.Images != null && Model.Images.Any())
+            {
+                <h5 class="mt-4">Additional Images</h5>
+                <div class="row">
+                    @foreach (var image in Model.Images)
+                    {
+                        <div class="col-md-3 mb-3">
+                            <img src="@image.url" alt="Product Image" class="img-fluid" style="max-height: 150px; object-fit: cover;" />
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+        <div class="card-footer bg-transparent">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit Phone</a>
+            <a asp-action="Index" class="btn btn-secondary">Back to Collection</a>
+        </div>
+    </div>
+</div>
